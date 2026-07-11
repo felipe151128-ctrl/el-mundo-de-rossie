@@ -1,0 +1,417 @@
+/* ==========================================
+        EL MUNDO DE ROSSIE
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+}
+
+body{
+
+    background:linear-gradient(
+        180deg,
+        #080814 0%,
+        #171735 50%,
+        #2b1950 100%
+    );
+
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/*=========================
+      ESTRELLAS
+=========================*/
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    opacity:.35;
+
+    animation:estrellas 80s linear infinite;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+@keyframes estrellas{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-600px);
+}
+
+}
+
+/*=========================
+      HEADER
+=========================*/
+
+header{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+}
+
+header h1{
+
+    color:#ffd4ef;
+
+    font-size:clamp(2rem,5vw,3.5rem);
+
+    text-shadow:
+
+    0 0 12px hotpink,
+
+    0 0 30px deeppink;
+
+}
+
+header p{
+
+    margin-top:15px;
+
+    color:#f5f5f5;
+
+    font-size:1.1rem;
+
+}
+
+/*=========================
+      MAPA
+=========================*/
+
+.mundo{
+
+    width:min(1100px,95%);
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+    justify-items:center;
+
+}
+
+/*=========================
+      ZONAS
+=========================*/
+
+.zona{
+
+    width:170px;
+
+    height:170px;
+
+    background:rgba(255,255,255,.08);
+
+    border:2px solid rgba(255,255,255,.15);
+
+    border-radius:28px;
+
+    backdrop-filter:blur(12px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 0 18px rgba(255,105,180,.25);
+
+}
+
+.zona:hover{
+
+    transform:
+
+    translateY(-8px)
+
+    scale(1.05);
+
+    box-shadow:
+
+    0 0 20px hotpink,
+
+    0 0 40px deeppink;
+
+}
+
+.zona{
+
+    font-size:55px;
+
+}
+
+.zona p{
+
+    margin-top:12px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+.casa{
+
+    width:220px;
+
+    height:220px;
+
+    border:3px solid #ffc6e5;
+
+    box-shadow:
+
+    0 0 30px hotpink;
+
+}
+
+/*=========================
+      POPUP
+=========================*/
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.70);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+    animation:aparecer .4s;
+
+}
+
+.popup-contenido{
+
+    width:90%;
+
+    max-width:420px;
+
+    background:rgba(255,240,248,.96);
+
+    color:#333;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    border:3px solid hotpink;
+
+    box-shadow:
+
+    0 0 35px hotpink;
+
+}
+
+.popup-contenido h2{
+
+    color:deeppink;
+
+    margin-bottom:20px;
+
+}
+
+.popup-contenido p{
+
+    line-height:1.7;
+
+}
+
+.popup-contenido button{
+
+    margin-top:25px;
+
+    border:none;
+
+    padding:14px 35px;
+
+    border-radius:30px;
+
+    background:hotpink;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.popup-contenido button:hover{
+
+    background:deeppink;
+
+    transform:scale(1.05);
+
+}
+
+.oculto{
+
+    display:none;
+
+}
+
+@keyframes aparecer{
+
+from{
+
+opacity:0;
+
+transform:scale(.9);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+/*=========================
+      FOOTER
+=========================*/
+
+footer{
+
+    margin-top:50px;
+
+    padding:25px;
+
+    text-align:center;
+
+    color:#ffd4ef;
+
+}
+
+/*=========================
+      CELULARES
+=========================*/
+
+@media(max-width:768px){
+
+.mundo{
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+.zona{
+
+width:140px;
+
+height:140px;
+
+font-size:42px;
+
+}
+
+.zona p{
+
+font-size:18px;
+
+}
+
+.casa{
+
+width:180px;
+
+height:180px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.mundo{
+
+grid-template-columns:1fr;
+
+}
+
+.zona{
+
+width:85%;
+
+max-width:250px;
+
+height:130px;
+
+}
+
+.casa{
+
+height:170px;
+
+}
+
+header h1{
+
+font-size:2rem;
+
+}
+
+header p{
+
+font-size:.95rem;
+
+}
+
+.popup-contenido{
+
+padding:22px;
+
+}
+
+}
